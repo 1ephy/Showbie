@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Showbie</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+background:#111;
+box-shadow:0 2px 10px black;
+}
+
+h1{
+margin:0;
+}
+
+#search{
+padding:8px 12px;
+border-radius:8px;
+border:none;
+}
+
+/* GRID */
+
+#grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:#1b1b1b;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 10px rgba(0,0,0,.5);
+}
+
+.card:hover{
+transform:scale(1.07);
+box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+.card img{
+width:100%;
+height:130px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px;
+font-size:16px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+opacity:.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎮 Showbie</h1>
+<input id="search" placeholder="Search games...">
+</header>
+
+<div id="grid"></div>
+
+<footer>
+Showbie Game Portal
+</footer>
+
+<script>
+
+/* GAME LIST */
+
+const games=[
+
+{
+name:"Getaway Shootout",
+url:"https://ubg365.github.io/getaway-shootout/",
+thumb:"https://images.crazygames.com/getaway-shootout/20220916133447/getaway-shootout-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Subway Surfers",
+url:"https://poki.com/en/g/subway-surfers",
+thumb:"https://upload.wikimedia.org/wikipedia/en/7/79/Subway_Surfers_app_logo.png"
+},
+
+{
+name:"Ragdoll Archers",
+url:"https://ragdollarchers.github.io/",
+thumb:"https://images.crazygames.com/ragdoll-archers/20230622112424/ragdoll-archers-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Run 3",
+url:"https://run3.io/",
+thumb:"https://images.crazygames.com/run-3/20220916134728/run-3-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Slope",
+url:"https://slopegame.gitlab.io/",
+thumb:"https://images.crazygames.com/slope/20220916133313/slope-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Tunnel Rush",
+url:"https://tunnelrush.github.io/",
+thumb:"https://images.crazygames.com/tunnel-rush/20220916133620/tunnel-rush-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Drift Hunters",
+url:"https://ubg365.github.io/drift-hunters/",
+thumb:"https://images.crazygames.com/drift-hunters/20220916133528/drift-hunters-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Moto X3M",
+url:"https://ubg365.github.io/motox3m/",
+thumb:"https://images.crazygames.com/moto-x3m/20220916133556/moto-x3m-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Retro Bowl",
+url:"https://ubg365.github.io/retrobowl/",
+thumb:"https://images.crazygames.com/retro-bowl/20220916133921/retro-bowl-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Stickman Hook",
+url:"https://ubg365.github.io/stickman-hook/",
+thumb:"https://images.crazygames.com/stickman-hook/20220916133409/stickman-hook-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Basket Random",
+url:"https://ubg365.github.io/basket-random/",
+thumb:"https://images.crazygames.com/basket-random/20220916133356/basket-random-cover?auto=format,compress&q=75&cs=strip"
+},
+
+{
+name:"Soccer Random",
+url:"https://ubg365.github.io/soccer-random/",
+thumb:"https://images.crazygames.com/soccer-random/20220916133403/soccer-random-cover?auto=format,compress&q=75&cs=strip"
+}
+
+];
+
+
+/* LOAD GAMES */
+
+const grid=document.getElementById("grid");
+
+games.forEach(g=>{
+
+let card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<img src="${g.thumb}">
+<h3>${g.name}</h3>
+`;
+
+card.onclick=()=>{
+window.open(g.url,"_blank");
+};
+
+grid.appendChild(card);
+
+});
+
+
+/* SEARCH */
+
+document.getElementById("search").onkeyup=function(){
+
+let filter=this.value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+
+let name=card.innerText.toLowerCase();
+
+card.style.display=name.includes(filter)?"block":"none";
+
+});
+
+};
+
+</script>
+
+</body>
+</html>
